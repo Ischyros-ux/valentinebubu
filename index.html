@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffb6d9,#ffd6e7,#ffeef6);
+font-family:sans-serif;
+}
+
+.card{
+width:420px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 25px 60px rgba(0,0,0,0.25);
+text-align:center;
+}
+
+.card img{ width:100%; }
+
+.text{
+padding:20px;
+font-size:24px;
+color:#ff2e88;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+padding-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.25s;
+}
+
+#yes{ background:#ff2e88;color:white; }
+#no{ background:#ccc; }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<img src="valentine.png">
+
+<div class="text">
+Will you be my Valentine? 💖
+</div>
+
+<div class="buttons">
+<button id="yes">YES</button>
+<button id="no">NO</button>
+</div>
+</div>
+
+<script>
+
+let noCount=0;
+const noBtn=document.getElementById("no");
+
+/* NO button grows */
+noBtn.addEventListener("click",()=>{
+noCount++;
+noBtn.style.transform=`scale(${1+noCount*0.4})`;
+
+if(noCount>=3){
+noBtn.innerText="YES";
+noBtn.style.background="#ff2e88";
+noBtn.style.color="white";
+}
+});
+
+/* YES redirect */
+document.addEventListener("click",(e)=>{
+if(e.target.innerText==="YES"){
+window.location.href="yes.html";
+}
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>You Said Yes ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff7eb3,#ffb6d9,#ffd6e7);
+  font-family:sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:#ff4da6; /* Valentine pink for default text */
+  position:relative;
+}
+
+/* GIF in the center */
+.gif-center {
+  width:300px; /* adjust as needed */
+  height:auto;
+  margin:20px 0;
+  z-index:0;
+}
+
+/* Texts styling */
+h1, p{
+  margin:0;
+  z-index:1;
+  text-shadow: 2px 2px 8px rgba(255,255,255,0.5); /* makes text pop over GIF */
+}
+
+h1{
+  font-size:48px;
+  animation:pop 1s ease forwards;
+  color:#ff1a75; /* deep pink/red */
+}
+
+p{
+  font-size:22px;
+  color:#ff66b3; /* lighter pink */
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation:float 4s linear infinite;
+  z-index:1;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-600px);opacity:0;}
+}
+
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Text above GIF -->
+<h1>YOU ARE MINE NOW MUHEHEHE 💘</h1>
+
+<!-- Center GIF -->
+<img src="jump-hug-milk-and-mocha.gif" class="gif-center" alt="Celebration GIF">
+
+<!-- Text below GIF -->
+<p>MWAH MWAH MWAH MWAH MWAH MWAH 😭❤️</p>
+
+<script>
+function spawn(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  h.style.bottom="-20px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+}
+
+setInterval(spawn,300);
+</script>
+
+</body>
+</html>
